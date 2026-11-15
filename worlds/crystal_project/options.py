@@ -502,7 +502,7 @@ class DeathLink(Toggle):
     When enabled, links death between this game and other games that also have death link enabled.
     When receiving a death link if the player is in combat they will die, if the player is not in combat they will die the next time they enter combat
     """
-    display_name = "Fill Full Map"
+    display_name = "Death Link"
 
 class ItemInfoMode(Choice):
     """
