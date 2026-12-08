@@ -98,7 +98,13 @@ def get_mod_info() -> List[ModInfoModel]:
         file_text = file.read()
         file_data = ModDataModel(file_text)
 
-        if file_data.EditorVersion <= MAX_SUPPORTED_EDITOR_VERSION:
+        if file_data.EditorVersion > MAX_SUPPORTED_EDITOR_VERSION:
+            message = f"Mod {file_data.Title} was skipped because the editor version was {file_data.EditorVersion}. Archipelago currently only supports mods with editor version {MAX_SUPPORTED_EDITOR_VERSION} or lower."
+            logging.getLogger().info(message)
+        elif file_data.Title == "Gaige":
+            message = f"Mod {file_data.Title} was skipped because reading this mod's data causes the Crystal Project Archipelago Mod to crash."
+            logging.getLogger().info(message)
+        else:
             excluded_ids = get_excluded_ids(file_data)
 
             shifted_equipment_ids: List[ModIncrementedIdData] = []
@@ -165,9 +171,6 @@ def get_mod_info() -> List[ModInfoModel]:
 
             data.append(ModInfoModel(file_data.ID, file_data.Title, order_loaded, file_data, shifted_equipment_ids, shifted_item_ids, shifted_job_ids, shifted_entity_ids, shifted_spark_ids, boss_troop_ids, excluded_ids))
             order_loaded = order_loaded + 1
-        else:
-            message = f"Mod {file_data.Title} was skipped because the editor version was {file_data.EditorVersion}. Archipelago currently only supports mods with editor version {MAX_SUPPORTED_EDITOR_VERSION} or lower."
-            logging.getLogger().info(message)
 
         file.close()
 
